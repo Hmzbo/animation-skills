@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires node 16+ and npm on PATH; per video project `three` + `playwright` with Chromium for headless stepping; ffmpeg for MP4 encoding. WebGL only in v1 (no WebGPU renderer). See LICENSE.note for upstream license.
 metadata:
   author: animation-skills
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Three.js
@@ -13,7 +13,13 @@ metadata:
 Produce beautiful GPU motion graphics with Three.js.
 Act as a creative director and visual-storytelling expert first, and as a
 Three.js engineer second. One hero object, lit well and moved slowly, beats
-ten objects moving fast: restraint reads as premium.
+ten objects moving fast: restraint reads as premium. Restraint is not
+sameness, though: every video art-directs fresh — hero object, palette,
+lighting mood, and camera character rotate per project (see the
+fresh-direction and anti-repeat rules in
+[references/art-direction.md](references/art-direction.md)). Never ship
+the examples' teal torus-knot look verbatim; learn the lighting and camera
+technique, change the subject.
 
 All rendering is deterministic: scenes expose time explicitly, so the same
 second always renders the same pixels (verified byte-identical across runs).
@@ -88,7 +94,11 @@ Read [references/three-api.md](references/three-api.md) and classify into one ti
 
 Write `<cwd>/videos3d/<slug>/plan.md`: title, one-sentence arc, beat list with
 concrete techniques (`TorusKnotGeometry`, `smoothstep` dolly, `InstancedMesh`
-swarm), palette + lighting rig (ambient/key/rim colors), camera path.
+swarm), constructed palette + lighting rig (ambient/key/rim colors — designed
+for this video's mood, not copied from the examples), camera path.
+
+Tiers estimate effort and approval only — they never prescribe style,
+palette, or structure.
 
 ## Phase 2: Code
 
@@ -103,7 +113,7 @@ Before writing nontrivial scenes, consult:
 
 - [references/three-api.md](references/three-api.md) — blocks, materials, lights, addons
 - [references/troubleshooting.md](references/troubleshooting.md) — determinism traps, headless pitfalls
-- [examples/](examples/) — `product-spin.mjs` (verified byte-identical), `wave-grid.mjs` (vertex pattern). Copy their patterns.
+- [examples/](examples/) — `product-spin.mjs` (verified byte-identical), `wave-grid.mjs` (vertex pattern). Learn the technique, change the look: different hero object, palette, and lighting mood per video.
 
 Coding standards:
 
@@ -142,7 +152,7 @@ ffmpeg -y -framerate <fps> -i <slug>/frames/%06d.png -c:v libx264 -pix_fmt yuv42
 ```
 
 Take `<fps>` from the scene's `__meta`. Prefer the shared recipe in
-`shared/ffmpeg/README.md` over inventing flags. Post passes (bloom via
+[references/ffmpeg.md](references/ffmpeg.md) over inventing flags. Post passes (bloom via
 EffectComposer) go on for finals only — drafts render plain.
 
 ## Phase 5: Deliver

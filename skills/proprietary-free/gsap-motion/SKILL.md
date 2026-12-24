@@ -5,14 +5,17 @@ license: GSAP Standard No-Charge License (proprietary gratis)
 compatibility: Requires node 16+ and npm; per video project `gsap` + `playwright` with Chromium; ffmpeg for MP4 encoding. Timeline-seeked video path only — ScrollTrigger is web-interactive, not renderable. Review https://gsap.com/community/standard-license/ (non-compete clause) before use.
 metadata:
   author: animation-skills
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # GSAP Motion
 
 Produce web motion graphics with GSAP that also render to video.
 Act as a creative director first: timelines reward choreography (staggered
-entrances over simultaneous pops). Then act as a GSAP engineer: one paused
+entrances over simultaneous pops) — choreographed fresh per video, not from
+the examples' look (see the fresh-direction and anti-repeat rules in
+[references/art-direction.md](references/art-direction.md)). Then act as
+a GSAP engineer: one paused
 master timeline, seeked explicitly per frame — same second, same pixels.
 
 Scroll-driven animation (ScrollTrigger) is NOT in the video path: scroll is
@@ -89,9 +92,14 @@ Read [references/gsap-api.md](references/gsap-api.md) and classify into one tier
 | L Large | Multi-scene page flow, synced beats, 8s+ | Present plan, WAIT for approval |
 
 Write `<cwd>/videos-web/<slug>/plan.md`: title, arc, beat list with concrete
-tweens (`from y:40 opacity:0`, `stagger 0.15`, `scaleX progress`), easings,
-palette. Fidelity rules: title mirrors the topic; state the point before
-animating it.
+tweens (`from y:40 opacity:0`, `stagger 0.15`, `scaleX progress`), easings
+(cast per video — the house set below is a starter, not a default), constructed
+palette (never the examples' exact colors). Fidelity rules (the default for
+explainers — adapt to the format): title mirrors the topic; state the point
+before animating it.
+
+Tiers estimate effort and approval only — they never prescribe style,
+palette, or structure.
 
 ## Phase 2: Code
 
@@ -102,7 +110,8 @@ fixed viewport size, gsap via `/node_modules/gsap/dist/gsap.min.js`), `scene.js`
 Consult [references/gsap-api.md](references/gsap-api.md),
 [references/troubleshooting.md](references/troubleshooting.md), and
 [examples/](examples/) (`hero-intro` pair verified render; `stat-counters` pair).
-Copy their patterns.
+Learn the technique, change the look: never ship their exact markup styling,
+colors, or timings.
 
 Coding standards:
 
@@ -140,7 +149,8 @@ node <skill-dir>/scripts/render.mjs --project <cwd>/videos-web/<slug>
 ffmpeg -y -framerate <fps> -i <slug>/frames/%06d.png -c:v libx264 -pix_fmt yuv420p -crf 18 <slug>/final.mp4
 ```
 
-Take `<fps>` from `__meta`. Prefer `shared/ffmpeg/README.md` over inventing flags.
+Take `<fps>` from `__meta`. Prefer [references/ffmpeg.md](references/ffmpeg.md)
+over inventing flags.
 
 ## Phase 5: Deliver
 

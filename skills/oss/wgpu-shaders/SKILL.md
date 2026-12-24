@@ -5,14 +5,17 @@ license: MIT/Apache-2.0
 compatibility: Requires cargo + rustc (via rustup) and a real GPU (Vulkan/DX12/Metal); ffmpeg for MP4 encoding. No window, no browser, no editor — renders are headless by construction. See LICENSE.note for upstream licenses.
 metadata:
   author: animation-skills
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # wgpu-shaders
 
 Produce native-GPU procedural motion graphics with wgpu.
 Act as a creative director first: shader-art rewards a tight concept (one flow
-field, one morph family) over feature soup. Then act as a WGSL engineer:
+field, one morph family) over feature soup — and a fresh concept per video
+over the last video's palette (see the fresh-direction and anti-repeat rules
+in [references/art-direction.md](references/art-direction.md)). Then act
+as a WGSL engineer:
 every scene is a pure function of `(uv, time)` — same second, same pixels.
 
 You never write wgpu boilerplate. Each video project is a copy of the skill's
@@ -41,8 +44,9 @@ Phase 0 PREFLIGHT -> Phase 1 PLAN -> Phase 2 CODE -> Phase 3 DRAFT (2s)
 └── final.mp4      # delivered video (Phase 4)
 ```
 
-Copy `template/` (not `examples/`) for new videos. `examples/*.wgsl` are
-drop-in `scene.wgsl` candidates. Reuse the folder per topic for revisions.
+Copy `template/` (not `examples/`) for new videos. `examples/*.wgsl` demonstrate
+the contract and technique — study them, then write a fresh `scene.wgsl`
+(different mechanism/palette/motion). Reuse the folder per topic for revisions.
 
 ## The scene contract (non-negotiable)
 
@@ -93,7 +97,13 @@ Read [references/wgpu-api.md](references/wgpu-api.md) and classify into one tier
 Write `<cwd>/videos-gpu/<slug>/plan.md`: title, one-sentence arc, the visual
 mechanism named concretely (e.g. `sin plasma + cosine palette + vignette`),
 palette motion over time, and the loop point if the piece should loop
-(prefer durations where `sin/cos` terms complete whole cycles).
+(prefer durations where `sin/cos` terms complete whole cycles). Construct the
+palette for this piece (method in
+[references/art-direction.md](references/art-direction.md)) — the
+teal-blue-magenta cosine in the examples is a starter, never the default.
+
+Tiers estimate effort and approval only — they never prescribe style,
+palette, or mechanism.
 
 ## Phase 2: Code
 
@@ -108,7 +118,7 @@ Before writing nontrivial shaders, consult:
 
 - [references/wgpu-api.md](references/wgpu-api.md) — pattern catalog (plasma, SDF, palettes, vignette, loops)
 - [references/troubleshooting.md](references/troubleshooting.md) — naga errors, adapter failures, perf traps
-- [examples/](examples/) — `plasma.wgsl` (verified render), `sdf-shapes.wgsl`. Copy their patterns.
+- [examples/](examples/) — `plasma.wgsl` (verified render), `sdf-shapes.wgsl`. Learn the technique, change the look: different mechanism, palette, and motion per piece.
 
 Coding standards:
 
@@ -146,8 +156,8 @@ cargo run --release --manifest-path <cwd>/videos-gpu/<slug>/Cargo.toml -- --shad
 ffmpeg -y -framerate 60 -i <slug>/frames/%06d.png -c:v libx264 -pix_fmt yuv420p -crf 18 <slug>/final.mp4
 ```
 
-Prefer the shared recipe in `shared/ffmpeg/README.md`. Only deviate from
-1080p60 on explicit request (`--width/--height/--fps` flags).
+Prefer the shared recipe in [references/ffmpeg.md](references/ffmpeg.md).
+Only deviate from 1080p60 on explicit request (`--width/--height/--fps` flags).
 
 ## Phase 5: Deliver
 
