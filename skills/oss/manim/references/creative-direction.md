@@ -74,7 +74,8 @@ MovingCameraScene discipline - this is where videos get cluttered, so plan hard:
 
 ## Narrative arc
 
-Even a 40-second clip benefits from a micro-arc:
+Even a 40-second clip benefits from a micro-arc. One proven shape (percentages
+are proportions, not law — compress, reorder, or drop the recap to taste):
 
 1. **Hook** (5-10%): pose the question visually. A paradox, a shape, an unfinished equation.
 2. **Statement** (10-20%): the problem itself, in words + notation, explained.
@@ -82,10 +83,14 @@ Even a 40-second clip benefits from a micro-arc:
    conclusions from a problem the viewer has not been shown.
 3. **Build** (35-50%): the mechanism, step by step. One transformation per beat.
    If the topic is a method, the method's own steps belong here (form the
-   Lagrangian, set grad L = 0, solve) - showing only the final equations is a
-   failed plan.
+   Lagrangian, set grad L = 0, solve) - showing only the final equations
+   leaves the viewer with nothing to follow.
 4. **Payoff** (15-20%): the result lands; highlight what changed in understanding.
 5. **Recap** (5-10%, optional): compress the journey into one summary frame.
+
+Alternatives with different energies: cold-open on the payoff then rewind to
+explain; mystery-first (withhold the statement half the video); pure
+visual proof with almost no words. Pick the shape that fits the topic.
 
 **Title fidelity:** the on-screen title uses the user's requested topic
 wording, not a shorter technique name. "Solving a convex optimization problem
@@ -95,21 +100,29 @@ with an equality constraint" - not just "Lagrange multipliers".
 
 Plan every scene as ordered beats; a beat is one `self.play(...)` plus its pause.
 
-Rules of thumb:
+Rules of thumb (starting points — vary deliberately per video):
 
 - 4-10 beats per scene for T2/T3; 3-6 for T1.
 - One visual idea per beat; never move more than ~5 mobjects simultaneously.
 - Hold each new state with `self.wait(0.5)` to `self.wait(1)`.
 - Vary entry animations across scenes: rotate through Write / Create / FadeIn /
-  GrowFromCenter / LaggedStart instead of reusing one everywhere.
+  GrowFromCenter / LaggedStart instead of reusing one everywhere — and retire
+  whatever your last video leaned on.
 
 ## Aesthetic guardrails
 
-These separate professional output from generic output:
+These separate professional output from generic output. Guardrails 2, 4, and
+the legibility checks are law. Everything else is a default to deviate from
+deliberately — see [art-direction.md](art-direction.md)
+(fresh-direction + anti-repeat rules are mandatory when the brief is open).
 
-1. **Palette discipline.** Pick ONE palette per video from the table below, declare it in
-   plan.md and in scene.py constants, then never use an off-palette color except
-   `WHITE`/`BLACK` neutrals.
+1. **Palette discipline.** Construct ONE palette per video (method in
+   [art-direction.md](art-direction.md) — anchor bg, ink, 1–3 accents with
+   roles), declare it in plan.md and in scene.py constants, then never use
+   an off-palette color except `WHITE`/`BLACK` neutrals. The table below is
+   starters, not a menu: mutate the hues, flip light/dark, or build from the
+   topic. Never ship a starter verbatim, and never reuse your last video's
+   palette on a new project.
 2. **Density limit.** Max ~5 visible mobjects on screen at once. Fade out finished ones.
 3. **Typography hierarchy.** Titles `font_size=44-52`, body/labels `24-36`, never below 18.
    Use `Text` for words, `MathTex` for math only.
@@ -118,15 +131,18 @@ These separate professional output from generic output:
 5. **Camera restraint.** Static frame is fine for most content. Reach for
    `MovingCameraScene` when zooming into detail genuinely helps; reach for
    `ThreeDScene` only when dimensionality is the point.
-6. **Highlight language.** Choose consistent semantics: YELLOW = focus, RED = wrong/
-   subtracted, GREEN = result/positive. Keep these meanings stable all video.
-7. **Layout zones.** Fixed bands, never violated: title along the top (~0.7
+6. **Highlight language.** Within one video, keep color semantics stable
+   (e.g. YELLOW = focus, RED = wrong/subtracted, GREEN = result/positive).
+   Across videos, re-cast freely.
+7. **Layout zones.** Default bands: title along the top (~0.7
    units), captions along the bottom (~0.7 units), content in the middle, side
-   panels in their own half. Text never sits on top of the plot. Keep >= 0.4
-   units margin from every frame edge and verify each text's bounding box.
+   panels in their own half. Text never sits unreadably on top of the plot.
+   Keep >= 0.4 units margin from every frame edge and verify each text's
+   bounding box. Alternatives (full-bleed, asymmetric split, macro framing)
+   are welcome — the legibility checks still apply.
    Out of space? Reposition -> scale down -> zoom the camera out. In that order.
 
-### Palettes (dark background default)
+### Palette starters (dark background default — mutate, don't select)
 
 | Name | Background | Primary | Secondary | Accent |
 |---|---|---|---|---|
@@ -167,7 +183,7 @@ Map topic type to the Manim toolkit (snippets in manim-api.md):
 - Problem statement: <the formal statement, in words + notation, shown early>
 - Narrative arc: <2-3 sentences>
 - Estimated length: <N seconds/minutes>
-- Palette: <name> - bg <hex>, primary <hex>, secondary <hex>, accent <hex>
+- Palette: <constructed for this video — bg/ink/accents + hexes, and which starter (if any) it mutated>
 - Layout zones: <e.g. title top band; plot center; derivation panel left; captions bottom>
 
 ## Act 1: <Act name>            [class Act1]

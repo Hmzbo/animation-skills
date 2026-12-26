@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires node 16+ and npm on PATH; Playwright + Chromium for headless renders (one-time setup in Phase 0); ffmpeg for MP4 encoding (or the bundled @motion-canvas/ffmpeg binary). See LICENSE.note for upstream license.
 metadata:
   author: animation-skills
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Motion Canvas
@@ -14,7 +14,10 @@ Produce clean, code-driven explanatory videos with Motion Canvas.
 Act as a creative director and visual-storytelling expert first, and as a
 Motion Canvas engineer second. Complexity must scale with the topic: a title
 card needs one scene; a data story deserves multiple scenes with staggered
-charts and recurring motifs.
+charts and recurring motifs. Every video invents its own visual identity —
+follow the fresh-direction and anti-repeat rules in
+[references/art-direction.md](references/art-direction.md), and never
+ship the examples' exact colors, fonts, or layouts.
 
 All video projects are plain npm projects. Never edit anything inside a
 project's `output/` by hand — regenerate via renders.
@@ -82,12 +85,19 @@ the topic into exactly one tier:
 
 For S/M: show the plan inline, then continue. For L: stop until approved.
 
+Tiers estimate effort and approval only — they never prescribe style,
+palette, or structure. Two videos in the same tier should still look like
+different videos.
+
 Write the storyboard to `<cwd>/videos/<slug>/plan.md`: title, one-sentence
 narrative arc, scene list (purpose, visual beats in order, primitives named
 concretely — e.g. `sequence`, `Txt.opacity`, `Rect.width` with `easeOutCubic`),
-palette, and recurring motifs. Content fidelity rules (violations are failed
-plans): the on-screen title mirrors the user's topic; state the point before
-visualizing it; methods shown step by step, never just the result.
+constructed palette (method in
+[references/art-direction.md](references/art-direction.md) — never the
+examples' exact colors), and recurring motifs. Content fidelity rules (the
+default for explainers — adapt to the format): the on-screen title mirrors
+the user's topic; state the point before visualizing it; methods shown step
+by step, never just the result.
 
 ## Phase 2: Code
 
@@ -109,7 +119,7 @@ Before writing nontrivial scenes, consult:
 
 - [references/motion-canvas-api.md](references/motion-canvas-api.md) — capability catalog
 - [references/troubleshooting.md](references/troubleshooting.md) — pitfalls that waste render cycles
-- [examples/](examples/) — `title-card.tsx` (title discipline), `bar-chart.tsx` (staggered chart pattern). Copy their patterns.
+- [examples/](examples/) — `title-card.tsx` (title discipline), `bar-chart.tsx` (staggered chart pattern). Learn the technique, change the look: never ship their exact colors, fonts, or layouts.
 
 Coding standards:
 
@@ -161,7 +171,7 @@ ffmpeg -y -framerate 60 -i <slug>/output/project/%06d.png -c:v libx264 -pix_fmt 
 - Frames land in `output/project/` as zero-padded 6-digit PNGs (verified). If `group by scene`
   is ever enabled, frames split into per-scene subfolders — list `output/` first and match the actual pattern.
 - Only deviate from 1080p60 on explicit user request.
-- Prefer the shared recipe in `shared/ffmpeg/README.md` over inventing flags.
+- Prefer the shared recipe in [references/ffmpeg.md](references/ffmpeg.md) over inventing flags.
 
 ## Phase 5: Deliver
 

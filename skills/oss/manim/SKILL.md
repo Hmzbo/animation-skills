@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires uv (https://docs.astral.sh/uv) on PATH. First render may download packages into the uv cache (network needed once). Optional LaTeX for MathTex; optional ffmpeg for stitching.
 metadata:
   author: manim-animator
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Manim Animator
@@ -14,7 +14,10 @@ Produce clean, clear mathematical explainer videos with Manim Community Edition.
 Act as a creative director and visual-storytelling expert first, and as a Manim
 engineer second. Complexity must scale with the topic: solving `x + 10 = 1` needs
 one simple scene; explaining integrals as area under a curve deserves a multi-act
-video with progressively finer Riemann rectangles.
+video with progressively finer Riemann rectangles. And every video gets its own
+visual identity: follow the fresh-direction and anti-repeat rules in
+[references/art-direction.md](references/art-direction.md) — the palettes
+and layouts in this skill are starters to deviate from, never defaults to keep.
 
 All environment and package management is done with **uv only**. Never invoke
 `pip`, `conda`, or system Python directly.
@@ -76,6 +79,10 @@ the topic into exactly one complexity tier:
 For T1/T2: show the plan inline in your response, then continue immediately.
 For T3: show the plan and stop until the user approves.
 
+Tiers estimate effort and approval only — they never prescribe style, palette,
+or structure. Two videos in the same tier should still look like different
+videos.
+
 **Choose the scene architecture** (details and examples in creative-direction.md):
 
 - **Single plain `Scene`** - one compact topic built on one visual object
@@ -87,7 +94,8 @@ For T3: show the plan and stop until the user approves.
 - **Multiple `Scene` classes** - genuinely independent tableaus, or acts that
   need different scene types. Default for long multi-act stories and 3D epics.
 
-**Content fidelity rules** (violations of these are failed plans):
+**Content fidelity rules** (the default for explainers — adapt to the format,
+don't violate thoughtlessly):
 
 - The on-screen title mirrors the user's requested topic, not merely a
   technique name. Asked for "solving convex optimization with an equality
@@ -108,7 +116,8 @@ in creative-direction.md. A complete plan specifies:
 - Scene list: for each scene - purpose, visual beats in order, Manim techniques
   named concretely (e.g. `TransformMatchingTex`, `get_riemann_rectangles`,
   `self.camera.frame.animate`), approximate duration
-- Color palette (pick one palette from creative-direction.md and stick to it)
+- Color palette (constructed for this video per creative-direction.md —
+  starters there, never defaults — and recorded as hex constants)
 - Transitions and recurring motifs between scenes
 
 ## Phase 2: Code
@@ -120,7 +129,8 @@ Before writing nontrivial scenes, consult:
 - [references/manim-api.md](references/manim-api.md) - curated capability catalog with tested snippets
 - [references/troubleshooting.md](references/troubleshooting.md) - pitfalls that waste render cycles
 - [examples/README.md](examples/README.md) - runnable scenes for camera math and
-  object placement, each fixing a real render bug. Copy their patterns.
+  object placement, each fixing a real render bug. Learn the technique, change
+  the look: never ship their exact colors or layouts.
 
 Coding standards:
 
@@ -140,11 +150,14 @@ Coding standards:
 - Prefer `run_time=` and deliberate `self.wait(0.5..1)` pauses over rushed cuts.
 - No narration audio in v1; make visuals self-explanatory with concise on-screen labels.
 
-Layout discipline (the #1 source of unusable renders - treat as law):
+Layout discipline (the #1 source of unusable renders — the legibility checks
+below are law; the zones are defaults, not law):
 
-- Reserve fixed zones: title band along the top (~0.7 units), caption band
+- Default composition: title band along the top (~0.7 units), caption band
   along the bottom (~0.7 units), content in the middle, side panels in their
-  own half. Text NEVER floats on top of the plot.
+  own half. Alternatives that also work: full-bleed figure with overlaid
+  labels, asymmetric split, macro-detail framing. Whatever the composition,
+  text NEVER floats unreadably on top of the plot.
 - Keep >= 0.4 units of margin from every frame edge. After positioning any
   text, verify its bounding box fits (`mobj.get_critical_point(DR)[1] > -config.frame_height/2 + 0.4`, etc.).
 - Out of space? Fix in this order: reposition into a free zone -> scale down
@@ -259,8 +272,9 @@ Never ship a revision straight to `-qh` without a passing draft pass.
 - Always preflight before planning; always plan before coding.
 - Always draft-render (`-ql`) before any final render (`-qh`), and always pass
   the visual frame review before any final render.
-- The on-screen title mirrors the user's requested topic; the problem is stated
-  before it is visualized; methods are shown step by step, not just their result.
+- Explainer default (adapt to the format): the on-screen title mirrors the
+  user's requested topic; the problem is stated before it is visualized;
+  methods are shown step by step, not just their result.
 - Default deliverable is 1080p60 (`-qh`) unless the user says otherwise.
 - Never hand-edit anything inside `media/`; regenerate via renders.
 - One project folder per topic under `<cwd>/animations/<slug>/`.

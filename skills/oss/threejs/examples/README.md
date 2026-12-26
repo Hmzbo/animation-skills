@@ -19,5 +19,5 @@ Serve alongside `index.html` (import map below) and step with
 <script type="module" src="/scene.mjs"></script>
 ```
 
-- `product-spin.mjs` — studio product spin: torus knot, 3-point lighting, slow dolly. The default "beautiful object" opener.
+- `product-spin.mjs` — studio product spin: torus knot, 3-point lighting, slow dolly. A "beautiful object" opener pattern — change the hero object, palette, and lighting mood per video.
 - `wave-grid.mjs` — vertex-animated plane wave + fog. The "procedural motion" pattern (pure-function vertices, seeded).

@@ -25,10 +25,13 @@ v += sin(length(p - center) * 6.0 - t * 2.4) * 0.5;
 Rule of thumb: 3-4 layers, amplitudes descending (1.0 / 0.7 / 0.5). More layers
 = mud. Draft with 2, add the 3rd for finals.
 
-## Cosine palette (all examples)
+## Cosine palette (technique — re-cast per piece)
 
 ```wgsl
-// teal -> blue -> magenta; shift phase with time for palette motion
+// EXAMPLE coefficients: teal -> blue -> magenta; shift phase with time for palette motion.
+// These numbers are a starter, not a default — design fresh coefficients per
+// piece (see art-direction.md): try sunset (red->orange->purple),
+// abyss (deep blue->teal->foam), ember, mono-plus-one, or sample the topic.
 var col = 0.5 + 0.5 * cos(6.2831 * (v * vec3f(0.9, 0.7, 1.0) + vec3f(0.55, 0.45, 0.6)));
 ```
 

@@ -35,9 +35,12 @@ tl.to(obj, {v: 1000, duration: 2, ease: "power2.out",
 
 ## Easing
 
-House set: `power3.out` entrances, `power2.inOut` moves, `none` progress,
-`back.out(1.4)` for playful pops (one per video max). Custom: `CustomEase` is
-Club-tier — out of scope; bezier equivalents via `CustomEase` are NOT free.
+Starter house set: `power3.out` entrances, `power2.inOut` moves, `none`
+progress, `back.out(1.4)` for playful pops (one per video max) — a starter,
+not a default. Cast easings per video to match its motion character (see
+[art-direction.md](art-direction.md)), and never
+run the same house set twice in a row on new projects. Custom: `CustomEase`
+is Club-tier — out of scope; bezier equivalents via `CustomEase` are NOT free.
 
 ## Looping
 
